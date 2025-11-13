@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultados de Fútbol (while)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 20px;
+    }
+    h2 {
+      color: #333;
+    }
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 60%;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+    }
+    th {
+      background: #2196F3;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Registro de Resultados de Fútbol</h2>
+
+<script>
+  const equipo = prompt("Nombre del equipo:");
+  if (!equipo) {
+    alert("Operación cancelada.");
+    throw new Error("Sin nombre de equipo");
+  }
+
+  let continuar = true;
+  let partidos = 0;
+  let golesFavor = 0;
+  let golesContra = 0;
+  let tablaHTML = `
+    <table>
+      <tr>
+        <th>Partido</th>
+        <th>Goles a favor</th>
+        <th>Goles en contra</th>
+      </tr>
+  `;
+
+  while (continuar) {
+    let gf = parseInt(prompt(`Goles a favor en el partido ${partidos + 1}:`));
+    let gc = parseInt(prompt(`Goles en contra en el partido ${partidos + 1}:`));
+
+    if ((!gf && gf !== 0) || (!gc && gc !== 0) || gf < 0 || gc < 0) {
+      alert("Ingresa números válidos.");
+      continue;
+    }
+
+    golesFavor += gf;
+    golesContra += gc;
+    partidos++;
+
+    tablaHTML += `
+      <tr>
+        <td>${partidos}</td>
+        <td>${gf}</td>
+        <td>${gc}</td>
+      </tr>
+    `;
+
+    continuar = confirm("¿Registrar otro partido?");
+  }
+
+  tablaHTML += `</table>`;
+
+  const diferencia = golesFavor - golesContra;
+  let rendimiento = "";
+
+  if (diferencia < 0) rendimiento = "Deficiente";
+  else if (diferencia === 0) rendimiento = "Regular";
+  else if (diferencia <= 10) rendimiento = "Bueno";
+  else rendimiento = "Excelente";
+
+  document.body.innerHTML += tablaHTML;
+  document.body.innerHTML += `
+    <div class="resultado">
+      <p>Equipo: <strong>${equipo}</strong></p>
+      <p>Partidos jugados: <strong>${partidos}</strong></p>
+      <p>Goles a favor: <strong>${golesFavor}</strong></p>
+      <p>Goles en contra: <strong>${golesContra}</strong></p>
+      <p>Diferencia de goles: <strong>${diferencia}</strong></p>
+      <p>Rendimiento: <strong>${rendimiento}</strong></p>
+    </div>
+  `;
+</script>
+
+</body>
+</html>

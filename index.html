@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultados de Fútbol</title>
+</head>
+<body>
+
+<h2>Resultados de Fútbol</h2>
+
+
+
+<script>
+  let equipo = prompt("Nombre del equipo:");
+  if (!equipo) {
+    alert("Operación cancelada.");
+    throw new Error("Sin nombre de equipo");
+  }
+
+  let cantidad = parseInt(prompt("¿Cuántos partidos vas a registrar?"));
+  if (!cantidad || cantidad <= 0) {
+    alert("Número no válido.");
+    throw new Error("Cantidad inválida");
+  }
+
+  let golesFavor = 0;
+  let golesContra = 0;
+
+  for (let i = 1; i <= cantidad; i++) {
+    let gf = parseInt(prompt(`Goles a favor en el partido ${i}:`));
+    let gc = parseInt(prompt(`Goles en contra en el partido ${i}:`));
+
+    if (!gf && gf !== 0 || !gc && gc !== 0 || gf < 0 || gc < 0) {
+      alert("Ingresa números válidos.");
+      i--; //
+      continue;
+    }
+
+    golesFavor += gf;
+    golesContra += gc;
+  }
+
+  let diferencia = golesFavor - golesContra;
+  let rendimiento = "";
+
+  if (diferencia < 0) rendimiento = "deficiente";
+  else if (diferencia === 0) rendimiento = "regular";
+  else if (diferencia <= 10) rendimiento = "bueno";
+  else rendimiento = "excelente";
+
+  document.write(`El equipo ${equipo} registró ${cantidad} partidos.<br>`);
+  document.write(`Goles a favor: ${golesFavor}.<br>`);
+  document.write(`Goles en contra: ${golesContra}.<br>`);
+  document.write(`Diferencia de goles: ${diferencia}.<br>`);
+  document.write(`Rendimiento: ${rendimiento}.`);
+</script>
+
+</body>
+</html>
